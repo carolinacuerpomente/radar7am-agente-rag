@@ -1,0 +1,76 @@
+{
+  "name": "Radar 7AM – Manejo de errores",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "21a5d9f7-ec37-465e-8e5b-83822b07ffcd",
+      "name": "Error Trigger",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "pedroreynacreative@gmail.com",
+        "subject": "=🚨 Falló el workflow \"{{ $json.workflow.name }}\"",
+        "emailType": "text",
+        "message": "=El workflow se detuvo por un error que no tenía camino de manejo propio.\n\nNodo: {{ $json.execution.lastNodeExecuted }}\nError: {{ $json.execution.error.message }}\nModo: {{ $json.execution.mode }}\nVer ejecución: {{ $json.execution.url }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "0bbeeae2-466e-414c-a788-8a2a71b7f88c",
+      "name": "Gmail – Error crítico",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        260,
+        300
+      ],
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "REEMPLAZAR",
+          "name": "Gmail account"
+        }
+      },
+      "webhookId": "5167be35-5ccd-4e4a-aa82-78a421a73c74"
+    },
+    {
+      "parameters": {
+        "content": "### Red de seguridad global\nSe activa si cualquier nodo del workflow principal falla sin un camino de error propio (por ejemplo, Google Sheets caído al verificar un suscriptor). Configúralo en el workflow principal: **Settings → Error workflow**.",
+        "height": 200,
+        "width": 520,
+        "color": 2
+      },
+      "id": "165a4543-4082-470a-9ad4-4a592ef04b98",
+      "name": "Nota 69f4fc",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        40
+      ]
+    }
+  ],
+  "connections": {
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "Gmail – Error crítico",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/Santiago"
+  },
+  "pinData": {}
+}
